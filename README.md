@@ -18,7 +18,7 @@ output short and a reversed battery on the output. Every one of these only light
 | Protection | reverse input to −60 V, OV cut-off ~43 V, UV 7.5 V, inrush limit, input short while running (Q1 gate clamp), output short (CC + 62.5 A instant trip), reversed battery on output (Q7 opens in 1–6 µs), battery above the CV setting (FB clamp), inductive loads (VOUT clamp diode), thermal foldback (PTC), last-resort fuses on both sides |
 | Indicators | green = ON, red IN = input reversed / OV / UV, red OUT = battery reversed on the output |
 | PCB | 72 × 54 mm (parts in a 65 × 48 mm area, the rest is GND copper for cooling), 2 layers, **2 oz copper**, 1.6 mm, all SMD on top (4 THT parts: 2 terminals, 2 pots), M3 holes in 3 corners |
-| Board art | BRACU **Duburi** logo and "Designed by Jarif Alam" on the bottom silkscreen |
+| Board art | BRACU **Duburi** logo on the bottom silkscreen, with "Md. Jarif Alam" and "Supervised by Dr. Khalilur Rahman" under it |
 
 | Top (power stage + parts) | Bottom (GND plane, mirrored) |
 |---|---|

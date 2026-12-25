@@ -215,7 +215,7 @@ U1 er exposed pad GND e solder na hole IC gorom hoye bondho hobe.</p>
 
 <h2>9. PCB</h2>
 <div class="two"><div>{img_tag('pcb_top.png')}<p class="small">Top (power + parts)</p></div><div>{img_tag('pcb_bottom.png')}<p class="small">Bottom (GND plane, mirrored)</p></div></div>
-<p>Bottom side er silkscreen e <b>BRACU Duburi logo</b> ar <b>"Designed by Jarif Alam"</b> lekha ache (bottom e kono part nei, tai heatsink lagano jay;
+<p>Bottom side er silkscreen e <b>BRACU Duburi logo</b>, tar niche <b>"Md. Jarif Alam"</b> ar <b>"Supervised by Dr. Khalilur Rahman"</b> lekha ache (bottom e kono part nei, tai heatsink lagano jay;
 thermal pad logo-r upor dile kono shomossha nei).</p>
 """
 def write_build_guide():
@@ -225,9 +225,16 @@ def render_pcb():
     """top / bottom copper + silkscreen renders of the routed board for the build guide"""
     os.makedirs(IMG, exist_ok=True)
     pcb = os.path.join(ROOT, 'hardware', 'kicad', 'SafeBuck-80.kicad_pcb')
-    for name, layers, extra in (('pcb_top', 'F.Cu,F.Silkscreen,F.Mask,Edge.Cuts', []), ('pcb_bottom', 'B.Cu,B.Silkscreen,Edge.Cuts', ['--mirror'])):
-        svg = os.path.join(IMG, name + '.svg')
+    def export(svg, layers, extra):
         subprocess.run(['kicad-cli', 'pcb', 'export', 'svg', '--layers', layers, '--page-size-mode', '2', '--exclude-drawing-sheet'] + extra + ['-o', svg, pcb], check=True, capture_output=True)
+        return open(svg).read()
+    for name, layers, extra in (('pcb_top', 'F.Cu,F.Silkscreen,F.Mask,Edge.Cuts', []), ('pcb_bottom', 'B.Cu,Edge.Cuts', ['--mirror'])):
+        svg = os.path.join(IMG, name + '.svg')
+        text = export(svg, layers, extra)
+        if name == 'pcb_bottom':          # KiCad draws the bottom silkscreen under the copper: export it alone and lay it on top
+            silk = export(svg, 'B.Silkscreen', extra)
+            text = text.rsplit('</svg>', 1)[0] + silk[silk.index('<g '):]
+            open(svg, 'w').write(text)
         subprocess.run(['node', os.path.join(DOCS, 'svg2png.js'), svg, os.path.join(IMG, name + '.png'), '1400'], check=True)
         os.remove(svg)
 

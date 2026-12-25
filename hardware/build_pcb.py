@@ -192,13 +192,13 @@ def build(route=True):
         st.SetPosition(V(x, y)); st.SetTextAngleDegrees(rot)
         st.SetTextSize(pcbnew.VECTOR2I(mm(sz), mm(sz))); st.SetTextThickness(mm(max(0.15, sz * 0.15)))   # JLC: >= 0.8 mm high, 0.15 mm stroke
         board.Add(st)
-    # bottom side (all parts are on top, so the back is free): Duburi logo + designer credit, mirrored to read from below
+    # bottom side (all parts are on top, so the back is free): Duburi logo, designer and supervisor under it, mirrored to read from below
     logo_path = os.path.join(LIBDIR, 'Logo_Duburi.kicad_mod')
     if os.path.exists(logo_path):
         lg = load_fp('SafeBuck:Logo_Duburi'); lg.SetReference('LOGO1'); lg.SetValue('Logo_Duburi')
         board.Add(lg); lg.SetPosition(V(22.0, 37.6)); lg.Flip(V(22.0, 37.6), True)
-    for txt, x, y, sz in (('SafeBuck-80', 45.0, 35.3, 1.4), ('Designed by', 45.0, 37.7, 1.0), ('Jarif Alam', 45.0, 40.1, 1.6),
-                          ('80 W buck-boost - 2026', 45.0, 42.6, 0.8)):
+    for txt, x, y, sz in (('SafeBuck-80', 45.8, 38.75, 1.4), ('80 W buck-boost - 2026', 45.8, 41.45, 0.8),
+                          ('Md. Jarif Alam', 22.0, 47.05, 1.3), ('Supervised by Dr. Khalilur Rahman', 22.0, 49.6, 1.1)):
         st = pcbnew.PCB_TEXT(board); st.SetText(txt); st.SetLayer(pcbnew.B_SilkS); st.SetMirrored(True)
         st.SetPosition(V(x, y)); st.SetTextSize(pcbnew.VECTOR2I(mm(sz), mm(sz))); st.SetTextThickness(mm(max(0.15, sz * 0.15)))
         board.Add(st)
