@@ -215,7 +215,7 @@ U1 er exposed pad GND e solder na hole IC gorom hoye bondho hobe.</p>
 
 <h2>9. PCB</h2>
 <div class="two"><div>{img_tag('pcb_top.png')}<p class="small">Top (power + parts)</p></div><div>{img_tag('pcb_bottom.png')}<p class="small">Bottom (GND plane, mirrored)</p></div></div>
-<p>Bottom side er silkscreen e <b>BRACU Duburi logo</b>, tar niche <b>"Md. Jarif Alam"</b> ar <b>"Supervised by Dr. Khalilur Rahman"</b> lekha ache (bottom e kono part nei, tai heatsink lagano jay;
+<p>Bottom side er silkscreen e <b>BRACU Duburi logo</b>, tar niche <b>"Md. Jarif Alam"</b> ar <b>"Supervised by Dr. Md. Khalilur Rahman"</b> lekha ache (bottom e kono part nei, tai heatsink lagano jay;
 thermal pad logo-r upor dile kono shomossha nei).</p>
 """
 def write_build_guide():

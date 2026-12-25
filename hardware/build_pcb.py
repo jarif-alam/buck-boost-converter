@@ -198,7 +198,7 @@ def build(route=True):
         lg = load_fp('SafeBuck:Logo_Duburi'); lg.SetReference('LOGO1'); lg.SetValue('Logo_Duburi')
         board.Add(lg); lg.SetPosition(V(22.0, 37.6)); lg.Flip(V(22.0, 37.6), True)
     for txt, x, y, sz in (('SafeBuck-80', 45.8, 38.75, 1.4), ('80 W buck-boost - 2026', 45.8, 41.45, 0.8),
-                          ('Md. Jarif Alam', 22.0, 47.05, 1.3), ('Supervised by Dr. Khalilur Rahman', 22.0, 49.6, 1.1)):
+                          ('Md. Jarif Alam', 22.0, 47.05, 1.3), ('Supervised by Dr. Md. Khalilur Rahman', 22.0, 49.6, 1.0)):
         st = pcbnew.PCB_TEXT(board); st.SetText(txt); st.SetLayer(pcbnew.B_SilkS); st.SetMirrored(True)
         st.SetPosition(V(x, y)); st.SetTextSize(pcbnew.VECTOR2I(mm(sz), mm(sz))); st.SetTextThickness(mm(max(0.15, sz * 0.15)))
         board.Add(st)
